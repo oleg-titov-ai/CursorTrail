@@ -762,3 +762,7 @@ Verify that temporary system indicators for Caps Lock and modifier keys do not d
 ### Keyboard accessibility features
 
 Verify pointer-trail behavior while Sticky Keys, Slow Keys, or Bounce Keys are enabled and while their temporary system overlays appear. The trail must remain aligned and responsive without reading keyboard events, changing accessibility settings, retaining key-state history, or exposing typed content.
+
+### Alternate pointer control
+
+Verify the trail with Dwell Control, head pointer, and other system-provided alternate pointer actions. Render from the final system pointer position without interpreting gestures or dwell selections, changing accessibility settings, duplicating clicks, persisting movement history, or exposing the active application.
