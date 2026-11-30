@@ -758,3 +758,7 @@ Maintenance note: verify remote-desktop and user-session transitions remove stal
 ### Modifier and Caps Lock indicators
 
 Verify that temporary system indicators for Caps Lock and modifier keys do not displace or obscure the pointer trail. The overlay should remain visually aligned across input sources without intercepting keystrokes, retaining key-state history, or exposing typed content.
+
+### Keyboard accessibility features
+
+Verify pointer-trail behavior while Sticky Keys, Slow Keys, or Bounce Keys are enabled and while their temporary system overlays appear. The trail must remain aligned and responsive without reading keyboard events, changing accessibility settings, retaining key-state history, or exposing typed content.
