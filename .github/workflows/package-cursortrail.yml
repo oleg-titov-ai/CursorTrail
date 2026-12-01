@@ -13,16 +13,72 @@ jobs:
       - name: Build and test archive
         shell: bash
         run: |
+          cat > "$RUNNER_TEMP/package-release.sh" <<'CURSOR_SCRIPT'
+          #!/bin/bash
+          # Build the repository's app as a universal macOS release and verify the ZIP.
+          set -euo pipefail
+          [[ $(uname -s) == Darwin ]] || { echo 'CursorTrail.app must be built on macOS with Apple Command Line Tools.' >&2; exit 2; }
+          if [[ $# -lt 1 || $# -gt 3 ]]; then
+              echo "Usage: $0 /path/to/CursorTrail [output-directory] [guides-directory]" >&2
+              exit 2
+          fi
+          source_dir="$(cd "$1" && pwd -P)"
+          out="${2:-$PWD/dist}"
+          guides=""
+          if [[ $# == 3 ]]; then guides="$(cd "$3" && pwd -P)"; fi
+          mkdir -p "$out"
+          out="$(cd "$out" && pwd -P)"
+          [[ -f "$source_dir/CursorTrail.swift" && -f "$source_dir/build.sh" && -f "$source_dir/LICENSE" ]] || { echo 'Required repository files missing.' >&2; exit 2; }
+          [[ ! -e "$out/CursorTrail.zip" && ! -e "$out/SHA256SUMS.txt" ]] || { echo 'Output already exists; choose an empty directory.' >&2; exit 2; }
+          work="$(mktemp -d "${TMPDIR:-/tmp}/cursortrail-release.XXXXXX")"
+          trap 'rm -rf "$work"' EXIT
+          stage="$work/stage"
+          mkdir "$stage"
+          cp "$source_dir/CursorTrail.swift" "$source_dir/build.sh" "$stage/"
+          cd "$stage"
           bash build.sh
-          codesign --verify --deep --strict CursorTrail.app
-          mkdir -p dist staging
-          ditto -c -k --sequesterRsrc --keepParent CursorTrail.app dist/CursorTrail.zip
-          ditto -x -k dist/CursorTrail.zip staging
-          codesign --verify --deep --strict staging/CursorTrail.app
-          plutil -lint staging/CursorTrail.app/Contents/Info.plist
-          lipo -archs staging/CursorTrail.app/Contents/MacOS/CursorTrail
-          xcrun vtool -show-build staging/CursorTrail.app/Contents/MacOS/CursorTrail
-          (cd dist && shasum -a 256 CursorTrail.zip > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
+          app="$stage/CursorTrail.app"
+          plist="$app/Contents/Info.plist"
+          bin="$app/Contents/MacOS/CursorTrail"
+          min="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$plist")"
+          sdk="$(xcrun --sdk macosx --show-sdk-path)"
+          xcrun --sdk macosx swiftc -O CursorTrail.swift -target "arm64-apple-macosx${min}" -sdk "$sdk" -framework Cocoa -framework QuartzCore -o "$work/arm64"
+          xcrun --sdk macosx swiftc -O CursorTrail.swift -target "x86_64-apple-macosx${min}" -sdk "$sdk" -framework Cocoa -framework QuartzCore -o "$work/x86_64"
+          xcrun lipo -create "$work/arm64" "$work/x86_64" -output "$work/universal"
+          install -m 755 "$work/universal" "$bin"
+          xcrun lipo -verify_arch arm64 x86_64 "$bin"
+          for arch in arm64 x86_64; do
+              minimum="$(xcrun vtool -arch "$arch" -show-build "$bin" | awk '$1=="minos" {print $2; exit}')"
+              [[ "$minimum" == "$min" || "$minimum" == "$min.0" ]] || {
+                  echo "Unexpected minimum for $arch: ${minimum:-unavailable}; expected $min" >&2
+                  exit 1
+              }
+          done
+          /usr/bin/codesign --force --sign - "$app"
+          /usr/bin/codesign --verify --deep --strict "$app"
+          /usr/bin/plutil -lint "$plist"
+          package="$work/package"
+          mkdir "$package"
+          mv "$app" "$package/"
+          cp "$source_dir/LICENSE" "$package/LICENSE.txt"
+          if [[ -n "$guides" ]]; then
+              for lang in EN RU DE ES; do
+                  cp "$guides/INSTALL-$lang.txt" "$package/"
+              done
+          fi
+          /usr/bin/ditto -c -k --sequesterRsrc "$package" "$work/CursorTrail.zip"
+          /usr/bin/unzip -tq "$work/CursorTrail.zip"
+          mkdir "$work/verification"
+          /usr/bin/ditto -x -k "$work/CursorTrail.zip" "$work/verification"
+          /usr/bin/codesign --verify --deep --strict "$work/verification/CursorTrail.app"
+          xcrun lipo -verify_arch arm64 x86_64 "$work/verification/CursorTrail.app/Contents/MacOS/CursorTrail"
+          cd "$work"
+          shasum -a 256 CursorTrail.zip > SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt
+          cp CursorTrail.zip SHA256SUMS.txt "$out/"
+          printf 'ZIP ready: %s/CursorTrail.zip\n' "$out"
+          CURSOR_SCRIPT
+          bash "$RUNNER_TEMP/package-release.sh" "$PWD" "$PWD/dist"
       - uses: actions/upload-artifact@v4
         with:
           name: CursorTrail-macOS
