@@ -1,0 +1,31 @@
+name: Package CursorTrail
+on:
+  push:
+    branches: ["release/prepare-v1.0.0"]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test archive
+        shell: bash
+        run: |
+          bash build.sh
+          codesign --verify --deep --strict CursorTrail.app
+          mkdir -p dist staging
+          ditto -c -k --sequesterRsrc --keepParent CursorTrail.app dist/CursorTrail.zip
+          ditto -x -k dist/CursorTrail.zip staging
+          codesign --verify --deep --strict staging/CursorTrail.app
+          plutil -lint staging/CursorTrail.app/Contents/Info.plist
+          lipo -archs staging/CursorTrail.app/Contents/MacOS/CursorTrail
+          xcrun vtool -show-build staging/CursorTrail.app/Contents/MacOS/CursorTrail
+          (cd dist && shasum -a 256 CursorTrail.zip > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CursorTrail-macOS
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
