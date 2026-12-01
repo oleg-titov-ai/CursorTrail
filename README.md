@@ -782,3 +782,7 @@ Verify the pointer trail with grayscale, inverted colors, color filters, and inc
 ### Reduced-motion behavior
 
 Respect macOS Reduce Motion and related motion-sensitivity settings by offering a low-motion trail that remains useful without rapid scaling, flashing, or long animated decay. Do not change the system preference, infer a health condition, persist accessibility state, or let the fallback obscure the pointer or active controls.
+
+### Fast user switching and lock state
+
+Stop rendering and discard transient trail state when the session locks, logs out, or switches to another macOS user, then resume only in the active authorized session. Do not draw over the login window, share preferences across users unexpectedly, retain pointer coordinates, or expose the previous user's application context.
