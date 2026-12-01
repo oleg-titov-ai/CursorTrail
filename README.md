@@ -770,3 +770,7 @@ Verify the trail with Dwell Control, head pointer, and other system-provided alt
 ### Auto-hidden menu bar boundaries
 
 Verify pointer-trail alignment when the macOS menu bar automatically hides and reappears, including near display corners and camera cutout areas. The trail should follow system-reported coordinates without forcing system UI open, drawing stale segments over the menu bar, changing display settings, or recording pointer history.
+
+### Enlarged and recolored pointer
+
+Verify trail alignment when macOS pointer size, outline color, or fill color differs from the defaults and when shake-to-locate temporarily enlarges the pointer. The trail should remain visually distinct without resetting accessibility choices, sampling screen content, persisting pointer appearance, or generating duplicate segments.
