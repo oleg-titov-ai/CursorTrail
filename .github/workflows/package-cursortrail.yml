@@ -46,7 +46,7 @@ jobs:
           xcrun --sdk macosx swiftc -O CursorTrail.swift -target "x86_64-apple-macosx${min}" -sdk "$sdk" -framework Cocoa -framework QuartzCore -o "$work/x86_64"
           xcrun lipo -create "$work/arm64" "$work/x86_64" -output "$work/universal"
           install -m 755 "$work/universal" "$bin"
-          xcrun lipo -verify_arch arm64 x86_64 "$bin"
+          xcrun lipo "$bin" -verify_arch arm64 x86_64
           for arch in arm64 x86_64; do
               minimum="$(xcrun vtool -arch "$arch" -show-build "$bin" | awk '$1=="minos" {print $2; exit}')"
               [[ "$minimum" == "$min" || "$minimum" == "$min.0" ]] || {
@@ -71,7 +71,7 @@ jobs:
           mkdir "$work/verification"
           /usr/bin/ditto -x -k "$work/CursorTrail.zip" "$work/verification"
           /usr/bin/codesign --verify --deep --strict "$work/verification/CursorTrail.app"
-          xcrun lipo -verify_arch arm64 x86_64 "$work/verification/CursorTrail.app/Contents/MacOS/CursorTrail"
+          xcrun lipo "$work/verification/CursorTrail.app/Contents/MacOS/CursorTrail" -verify_arch arm64 x86_64
           cd "$work"
           shasum -a 256 CursorTrail.zip > SHA256SUMS.txt
           shasum -a 256 -c SHA256SUMS.txt
