@@ -766,3 +766,7 @@ Verify pointer-trail behavior while Sticky Keys, Slow Keys, or Bounce Keys are e
 ### Alternate pointer control
 
 Verify the trail with Dwell Control, head pointer, and other system-provided alternate pointer actions. Render from the final system pointer position without interpreting gestures or dwell selections, changing accessibility settings, duplicating clicks, persisting movement history, or exposing the active application.
+
+### Auto-hidden menu bar boundaries
+
+Verify pointer-trail alignment when the macOS menu bar automatically hides and reappears, including near display corners and camera cutout areas. The trail should follow system-reported coordinates without forcing system UI open, drawing stale segments over the menu bar, changing display settings, or recording pointer history.
