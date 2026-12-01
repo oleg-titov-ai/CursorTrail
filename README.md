@@ -778,3 +778,7 @@ Verify trail alignment when macOS pointer size, outline color, or fill color dif
 ### Visibility without color cues
 
 Verify the pointer trail with grayscale, inverted colors, color filters, and increased-contrast settings. Shape, spacing, and timing should keep the trail understandable without relying on hue alone, while the app must not inspect screen content, override accessibility choices, persist filter state, or reveal pointer history.
+
+### Reduced-motion behavior
+
+Respect macOS Reduce Motion and related motion-sensitivity settings by offering a low-motion trail that remains useful without rapid scaling, flashing, or long animated decay. Do not change the system preference, infer a health condition, persist accessibility state, or let the fallback obscure the pointer or active controls.
