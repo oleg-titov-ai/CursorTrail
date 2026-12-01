@@ -774,3 +774,7 @@ Verify pointer-trail alignment when the macOS menu bar automatically hides and r
 ### Enlarged and recolored pointer
 
 Verify trail alignment when macOS pointer size, outline color, or fill color differs from the defaults and when shake-to-locate temporarily enlarges the pointer. The trail should remain visually distinct without resetting accessibility choices, sampling screen content, persisting pointer appearance, or generating duplicate segments.
+
+### Visibility without color cues
+
+Verify the pointer trail with grayscale, inverted colors, color filters, and increased-contrast settings. Shape, spacing, and timing should keep the trail understandable without relying on hue alone, while the app must not inspect screen content, override accessibility choices, persist filter state, or reveal pointer history.
