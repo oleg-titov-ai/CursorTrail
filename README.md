@@ -790,3 +790,7 @@ Stop rendering and discard transient trail state when the session locks, logs ou
 ### Display sleep and wake transitions
 
 Clear transient trail segments when a display sleeps, disconnects, or changes power state, and resume from the first valid system pointer position after wake. Do not replay stale coordinates, flash overlays on the lock screen, alter display sleep settings, or persist timing and display identifiers.
+
+### Screen sharing and recording
+
+Define whether the pointer trail appears in screenshots, screen recordings, and screen-sharing sessions, with a clear user-controlled privacy setting. The app must not capture screen content itself, reveal excluded application context, retain recording state, or silently change behavior when a sharing session starts or ends.
