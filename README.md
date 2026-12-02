@@ -798,3 +798,7 @@ Define whether the pointer trail appears in screenshots, screen recordings, and 
 ### Mirrored-display transitions
 
 Verify trail alignment when displays enter or leave mirroring, AirPlay, Sidecar, or another virtual-display mode. Rebuild coordinate mappings from current system geometry, avoid duplicate trails on mirrored surfaces, and never persist display identifiers, force a display mode, or replay coordinates from the previous arrangement.
+
+## Verification note — remote-desktop sessions
+
+Verify trail behavior when a remote-desktop or virtual-session client connects, changes scaling, captures the pointer, releases it, or disconnects. Reset coordinate mappings at each boundary, draw only from the current local system pointer state, avoid replaying remote or stale coordinates, and never persist remote host names, session identifiers, window titles, or pointer history.
