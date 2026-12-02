@@ -802,3 +802,7 @@ Verify trail alignment when displays enter or leave mirroring, AirPlay, Sidecar,
 ## Verification note — remote-desktop sessions
 
 Verify trail behavior when a remote-desktop or virtual-session client connects, changes scaling, captures the pointer, releases it, or disconnects. Reset coordinate mappings at each boundary, draw only from the current local system pointer state, avoid replaying remote or stale coordinates, and never persist remote host names, session identifiers, window titles, or pointer history.
+
+## Verification note — cursor-warp discontinuities
+
+When another authorized application or system feature warps the pointer to a new coordinate, treat the jump as a discontinuity rather than drawing a trail across the intervening screen. Resume from the next confirmed local pointer sample, preserve current display mapping, never counteract or repeat the warp, and retain no source-application identity, target coordinate, or pre-warp history.
