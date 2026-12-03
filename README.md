@@ -814,3 +814,7 @@ Verify that menu-bar controls and any pointer-triggered actions respect the oper
 ## Verification note — external-mouse reconnection
 
 Verify trail continuity when a USB or wireless mouse disconnects, reconnects, changes receiver, or hands control back to the built-in trackpad. Reset the trail anchor at discontinuous jumps, use only current system pointer coordinates, avoid synthetic movement or stale samples, and retain no device name, hardware address, receiver identifier, battery state, or prior pointer history.
+
+## Verification note — Force Touch and pressure clicks
+
+Verify that Force Touch, pressure-sensitive clicks, and haptic feedback do not alter trail coordinates, density, color, or menu-bar control state unless an explicitly documented action requires a normal primary click. Do not read or retain pressure values, synthesize haptics, reinterpret secondary force stages, or change trackpad settings; retain no click history or device identity.
