@@ -806,3 +806,7 @@ Verify trail behavior when a remote-desktop or virtual-session client connects, 
 ## Verification note — cursor-warp discontinuities
 
 When another authorized application or system feature warps the pointer to a new coordinate, treat the jump as a discontinuity rather than drawing a trail across the intervening screen. Resume from the next confirmed local pointer sample, preserve current display mapping, never counteract or repeat the warp, and retain no source-application identity, target coordinate, or pre-warp history.
+
+## Verification note — alternate primary mouse button
+
+Verify that menu-bar controls and any pointer-triggered actions respect the operating system's configured primary mouse button, including left-handed and device-specific settings. Do not reinterpret secondary clicks, synthesize button events, alter the user's preference, or let a button change shift trail coordinates; retain no click history, device identifier, or application identity.
