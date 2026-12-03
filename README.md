@@ -818,3 +818,7 @@ Verify trail continuity when a USB or wireless mouse disconnects, reconnects, ch
 ## Verification note — Force Touch and pressure clicks
 
 Verify that Force Touch, pressure-sensitive clicks, and haptic feedback do not alter trail coordinates, density, color, or menu-bar control state unless an explicitly documented action requires a normal primary click. Do not read or retain pressure values, synthesize haptics, reinterpret secondary force stages, or change trackpad settings; retain no click history or device identity.
+
+## Verification note — global shortcut conflicts
+
+If a global shortcut is offered for trail controls, verify registration against existing system and application shortcuts and fail visibly when the combination is unavailable. Do not intercept ordinary typing, secure input, modifier-only presses, or reserved accessibility commands, and never rewrite another app's shortcut; retain no keystroke history, focused-window title, application identity, or rejected key sequence.
