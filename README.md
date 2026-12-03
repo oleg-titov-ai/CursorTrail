@@ -810,3 +810,7 @@ When another authorized application or system feature warps the pointer to a new
 ## Verification note — alternate primary mouse button
 
 Verify that menu-bar controls and any pointer-triggered actions respect the operating system's configured primary mouse button, including left-handed and device-specific settings. Do not reinterpret secondary clicks, synthesize button events, alter the user's preference, or let a button change shift trail coordinates; retain no click history, device identifier, or application identity.
+
+## Verification note — external-mouse reconnection
+
+Verify trail continuity when a USB or wireless mouse disconnects, reconnects, changes receiver, or hands control back to the built-in trackpad. Reset the trail anchor at discontinuous jumps, use only current system pointer coordinates, avoid synthetic movement or stale samples, and retain no device name, hardware address, receiver identifier, battery state, or prior pointer history.
