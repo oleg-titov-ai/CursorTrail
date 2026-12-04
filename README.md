@@ -822,3 +822,7 @@ Verify that Force Touch, pressure-sensitive clicks, and haptic feedback do not a
 ## Verification note — global shortcut conflicts
 
 If a global shortcut is offered for trail controls, verify registration against existing system and application shortcuts and fail visibly when the combination is unavailable. Do not intercept ordinary typing, secure input, modifier-only presses, or reserved accessibility commands, and never rewrite another app's shortcut; retain no keystroke history, focused-window title, application identity, or rejected key sequence.
+
+## Verification note — runtime permission revocation
+
+Verify behavior when a required system permission is revoked while CursorTrail is running. Stop only the affected capture or control path, clear transient trail state, show a bounded actionable status, and resume only after the operating system confirms restored authorization; never repeatedly prompt, bypass privacy controls, retain pointer history, or log user, application, window, or permission-database identifiers.
