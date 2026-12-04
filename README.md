@@ -834,3 +834,7 @@ Request macOS Accessibility permission only for a documented feature that cannot
 ## Verification note — Screen Recording permission scope
 
 Do not request macOS Screen Recording permission for cursor-trail rendering unless a separately documented feature truly requires captured screen content. Keep normal trail controls usable without it, explain the exact purpose before any system prompt, and handle denial or revocation without repeated prompts; never capture unrelated pixels, window titles, application identity, pointer history, or permission-database identifiers.
+
+## Verification note — Input Monitoring permission scope
+
+Do not request macOS Input Monitoring permission unless a documented feature cannot use a narrower pointer API. Keep trail settings and explanatory screens usable when permission is absent, explain the exact purpose before the system prompt, and handle denial or revocation without repeated prompts; never capture keyboard content, unrelated button events, application identity, window titles, device identifiers, or historical pointer data.
