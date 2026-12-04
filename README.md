@@ -830,3 +830,7 @@ Verify behavior when a required system permission is revoked while CursorTrail i
 ## Verification note — Accessibility permission scope
 
 Request macOS Accessibility permission only for a documented feature that cannot use a narrower public API, and keep basic settings and explanatory screens usable when permission is absent. Verify denial, later approval, and revocation without repeated prompts or silent degradation; never use authorization to inspect unrelated UI, synthesize input, retain pointer history, or log user, application, window, or accessibility-database identifiers.
+
+## Verification note — Screen Recording permission scope
+
+Do not request macOS Screen Recording permission for cursor-trail rendering unless a separately documented feature truly requires captured screen content. Keep normal trail controls usable without it, explain the exact purpose before any system prompt, and handle denial or revocation without repeated prompts; never capture unrelated pixels, window titles, application identity, pointer history, or permission-database identifiers.
