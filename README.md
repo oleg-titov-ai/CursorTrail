@@ -854,3 +854,7 @@ CursorTrail's core pointer visualization must not request Bluetooth access or in
 ## Contacts permission boundary
 
 CursorTrail's core visualization must not request Contacts access or read the system address book. If a future sharing feature needs recipient selection, use a system-provided picker where possible, make access explicit and optional, and avoid retaining unrelated contact fields. Denying or revoking permission must not affect pointer trails, presets, or local settings.
+
+## Calendar permission boundary
+
+CursorTrail's core visualization must not request Calendar or Reminders access or initialize EventKit stores. If a future scheduling feature needs calendar integration, make it separately opt-in, request the narrowest available scope, and avoid reading unrelated event titles, attendees, or locations. Denying or revoking access must not affect trails, presets, updates, or local settings.
