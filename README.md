@@ -846,3 +846,7 @@ Do not request macOS Automation permission unless a documented integration must 
 ## Verification note — Location permission exclusion
 
 Verify that CursorTrail never requests macOS Location Services permission for trail rendering, display mapping, updates, or settings. Any future location-dependent feature must remain separately opt-in with a documented need and narrower alternative review; current functionality must work when location access is denied or disabled, and no coordinates, network-derived location, application identity, window title, or pointer history may be collected or logged.
+
+## Bluetooth permission boundary
+
+CursorTrail's core pointer visualization must not request Bluetooth access or initialize Bluetooth discovery. If a future external-device feature needs Bluetooth, place it behind a separate explicit opt-in, explain the device data used, and stop scanning immediately when the feature is disabled. Denying or revoking permission must not affect trails for the system pointer.
