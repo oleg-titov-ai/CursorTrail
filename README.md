@@ -850,3 +850,7 @@ Verify that CursorTrail never requests macOS Location Services permission for tr
 ## Bluetooth permission boundary
 
 CursorTrail's core pointer visualization must not request Bluetooth access or initialize Bluetooth discovery. If a future external-device feature needs Bluetooth, place it behind a separate explicit opt-in, explain the device data used, and stop scanning immediately when the feature is disabled. Denying or revoking permission must not affect trails for the system pointer.
+
+## Contacts permission boundary
+
+CursorTrail's core visualization must not request Contacts access or read the system address book. If a future sharing feature needs recipient selection, use a system-provided picker where possible, make access explicit and optional, and avoid retaining unrelated contact fields. Denying or revoking permission must not affect pointer trails, presets, or local settings.
