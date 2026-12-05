@@ -858,3 +858,7 @@ CursorTrail's core visualization must not request Contacts access or read the sy
 ## Calendar permission boundary
 
 CursorTrail's core visualization must not request Calendar or Reminders access or initialize EventKit stores. If a future scheduling feature needs calendar integration, make it separately opt-in, request the narrowest available scope, and avoid reading unrelated event titles, attendees, or locations. Denying or revoking access must not affect trails, presets, updates, or local settings.
+
+## File-access permission boundary
+
+CursorTrail's core visualization must not request Full Disk Access or broad Files and Folders permissions. Import and export should use user-selected files through system pickers, retain access only as long as needed for that action, and avoid scanning unrelated directories or metadata. Denying or revoking file access must not affect trails, built-in presets, updates, or local settings.
