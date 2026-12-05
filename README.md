@@ -842,3 +842,7 @@ Do not request macOS Input Monitoring permission unless a documented feature can
 ## Verification note — Automation permission scope
 
 Do not request macOS Automation permission unless a documented integration must control a specifically named application and cannot use a narrower public handoff. Keep trail rendering and settings usable without it, explain the exact target and action before the system prompt, and handle denial or revocation cleanly; never enumerate unrelated apps, inspect documents, synthesize input, retain pointer history, or log user, window, application, or permission-database identifiers.
+
+## Verification note — Location permission exclusion
+
+Verify that CursorTrail never requests macOS Location Services permission for trail rendering, display mapping, updates, or settings. Any future location-dependent feature must remain separately opt-in with a documented need and narrower alternative review; current functionality must work when location access is denied or disabled, and no coordinates, network-derived location, application identity, window title, or pointer history may be collected or logged.
