@@ -862,3 +862,7 @@ CursorTrail's core visualization must not request Calendar or Reminders access o
 ## File-access permission boundary
 
 CursorTrail's core visualization must not request Full Disk Access or broad Files and Folders permissions. Import and export should use user-selected files through system pickers, retain access only as long as needed for that action, and avoid scanning unrelated directories or metadata. Denying or revoking file access must not affect trails, built-in presets, updates, or local settings.
+
+## Camera permission boundary
+
+CursorTrail's core visualization must not request Camera access or initialize capture devices. If a future presentation feature needs live video, make it separately opt-in, show a clear active-capture indicator, and avoid retaining frames or device metadata unless the user explicitly exports them. Denying or revoking permission must not affect trails, presets, updates, or local settings.
