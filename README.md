@@ -870,3 +870,7 @@ CursorTrail's core visualization must not request Camera access or initialize ca
 ## Microphone permission boundary
 
 CursorTrail's core visualization must not request Microphone access or initialize audio capture sessions. If a future presentation feature responds to sound, make it separately opt-in, process levels locally where possible, display a clear active-capture indicator, and avoid retaining audio. Denying or revoking permission must not affect trails, presets, updates, or local settings.
+
+## Speech Recognition permission boundary
+
+CursorTrail's core visualization must not request Speech Recognition access or initialize speech recognizers. If a future presentation feature accepts voice commands, make it separately opt-in, explain whether audio leaves the device, show a clear listening indicator, and avoid retaining transcripts. Denying or revoking permission must not affect trails, presets, updates, or local settings.
