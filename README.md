@@ -866,3 +866,7 @@ CursorTrail's core visualization must not request Full Disk Access or broad File
 ## Camera permission boundary
 
 CursorTrail's core visualization must not request Camera access or initialize capture devices. If a future presentation feature needs live video, make it separately opt-in, show a clear active-capture indicator, and avoid retaining frames or device metadata unless the user explicitly exports them. Denying or revoking permission must not affect trails, presets, updates, or local settings.
+
+## Microphone permission boundary
+
+CursorTrail's core visualization must not request Microphone access or initialize audio capture sessions. If a future presentation feature responds to sound, make it separately opt-in, process levels locally where possible, display a clear active-capture indicator, and avoid retaining audio. Denying or revoking permission must not affect trails, presets, updates, or local settings.
