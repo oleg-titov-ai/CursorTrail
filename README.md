@@ -878,3 +878,7 @@ CursorTrail's core visualization must not request Speech Recognition access or i
 ## Photos permission boundary
 
 CursorTrail's core visualization must not request broad Photos library access. If a future preset or background feature imports an image, use the system picker or limited-library access, process only the selected item, and avoid reading unrelated metadata or albums. Denying or revoking permission must not affect trails, built-in presets, updates, or local settings.
+
+## Media-library permission boundary
+
+CursorTrail's core visualization must not request Media Library or Apple Music access. If a future audio-reactive feature offers track selection, use a user-initiated system picker where possible, read only the selected item's minimal metadata, and avoid scanning listening history or playlists. Denying or revoking access must not affect trails, presets, updates, or local settings.
