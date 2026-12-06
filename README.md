@@ -874,3 +874,7 @@ CursorTrail's core visualization must not request Microphone access or initializ
 ## Speech Recognition permission boundary
 
 CursorTrail's core visualization must not request Speech Recognition access or initialize speech recognizers. If a future presentation feature accepts voice commands, make it separately opt-in, explain whether audio leaves the device, show a clear listening indicator, and avoid retaining transcripts. Denying or revoking permission must not affect trails, presets, updates, or local settings.
+
+## Photos permission boundary
+
+CursorTrail's core visualization must not request broad Photos library access. If a future preset or background feature imports an image, use the system picker or limited-library access, process only the selected item, and avoid reading unrelated metadata or albums. Denying or revoking permission must not affect trails, built-in presets, updates, or local settings.
