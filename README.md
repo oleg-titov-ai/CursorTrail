@@ -890,3 +890,7 @@ CursorTrail's core visualization must not enumerate USB devices, request broad U
 ## Local Network permission boundary
 
 CursorTrail's core visualization must not request Local Network access, browse Bonjour services, or scan private address ranges. Updates and license checks should use ordinary outbound HTTPS without discovering nearby devices. If a future companion-device feature needs LAN communication, make it separately opt-in, explain the endpoints used, and ensure denial does not affect trails, presets, or local settings.
+
+## Developer Tools permission boundary
+
+CursorTrail's core visualization must not request Developer Tools privacy access, attach a debugger, alter code-signing policy, or launch developer utilities on the user's behalf. Updates and diagnostics should run through ordinary signed application flows with least privilege. If a future diagnostic integration needs developer tooling, make it separately opt-in, scope it to an explicit session, and ensure denial does not affect trails, presets, or local settings.
