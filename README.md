@@ -886,3 +886,7 @@ CursorTrail's core visualization must not request Media Library or Apple Music a
 ## USB device-access boundary
 
 CursorTrail's core visualization must not enumerate USB devices, request broad USB entitlements, or read raw HID reports. If a future accessory feature supports a specific device class, make it separately opt-in, validate vendor and product scope, and stop access when disabled or disconnected. Refusing device access must not affect system-pointer trails, presets, updates, or local settings.
+
+## Local Network permission boundary
+
+CursorTrail's core visualization must not request Local Network access, browse Bonjour services, or scan private address ranges. Updates and license checks should use ordinary outbound HTTPS without discovering nearby devices. If a future companion-device feature needs LAN communication, make it separately opt-in, explain the endpoints used, and ensure denial does not affect trails, presets, or local settings.
