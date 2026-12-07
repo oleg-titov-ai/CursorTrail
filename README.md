@@ -882,3 +882,7 @@ CursorTrail's core visualization must not request broad Photos library access. I
 ## Media-library permission boundary
 
 CursorTrail's core visualization must not request Media Library or Apple Music access. If a future audio-reactive feature offers track selection, use a user-initiated system picker where possible, read only the selected item's minimal metadata, and avoid scanning listening history or playlists. Denying or revoking access must not affect trails, presets, updates, or local settings.
+
+## USB device-access boundary
+
+CursorTrail's core visualization must not enumerate USB devices, request broad USB entitlements, or read raw HID reports. If a future accessory feature supports a specific device class, make it separately opt-in, validate vendor and product scope, and stop access when disabled or disconnected. Refusing device access must not affect system-pointer trails, presets, updates, or local settings.
