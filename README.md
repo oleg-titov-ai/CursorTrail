@@ -898,3 +898,7 @@ CursorTrail's core visualization must not request Developer Tools privacy access
 ## App Management permission boundary
 
 CursorTrail's core visualization must not request App Management privacy access, modify other applications, or update software outside its own signed installation. Self-update workflows should verify signatures, constrain writes to the approved application location, and provide a clear user confirmation when required. Any future integration that manages another app must be separately opt-in and denial must not affect trails, presets, or local settings.
+
+## Multicast networking boundary
+
+CursorTrail's core visualization must not require multicast networking, discover nearby hosts, or advertise services on the local network. Updates and license checks should use ordinary outbound HTTPS without multicast entitlements. If a future companion-device feature needs multicast discovery, make it separately opt-in, constrain service types and retention, explain the traffic clearly, and ensure denial does not affect trails, presets, or local settings.
