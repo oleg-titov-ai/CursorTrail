@@ -894,3 +894,7 @@ CursorTrail's core visualization must not request Local Network access, browse B
 ## Developer Tools permission boundary
 
 CursorTrail's core visualization must not request Developer Tools privacy access, attach a debugger, alter code-signing policy, or launch developer utilities on the user's behalf. Updates and diagnostics should run through ordinary signed application flows with least privilege. If a future diagnostic integration needs developer tooling, make it separately opt-in, scope it to an explicit session, and ensure denial does not affect trails, presets, or local settings.
+
+## App Management permission boundary
+
+CursorTrail's core visualization must not request App Management privacy access, modify other applications, or update software outside its own signed installation. Self-update workflows should verify signatures, constrain writes to the approved application location, and provide a clear user confirmation when required. Any future integration that manages another app must be separately opt-in and denial must not affect trails, presets, or local settings.
