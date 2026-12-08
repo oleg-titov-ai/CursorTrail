@@ -902,3 +902,7 @@ CursorTrail's core visualization must not request App Management privacy access,
 ## Multicast networking boundary
 
 CursorTrail's core visualization must not require multicast networking, discover nearby hosts, or advertise services on the local network. Updates and license checks should use ordinary outbound HTTPS without multicast entitlements. If a future companion-device feature needs multicast discovery, make it separately opt-in, constrain service types and retention, explain the traffic clearly, and ensure denial does not affect trails, presets, or local settings.
+
+## System Extension boundary
+
+CursorTrail's core visualization must not install or activate a System Extension, modify network or endpoint security policy, or require administrator approval. Updates and diagnostics should remain inside the signed application and its documented support directories. If a future feature genuinely needs an extension, ship it as a separately reviewed opt-in component with clear removal steps, and ensure denial does not affect trails, presets, or local settings.
