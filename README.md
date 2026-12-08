@@ -914,3 +914,7 @@ CursorTrail's core visualization must not install DriverKit extensions, communic
 ## Matter accessory boundary
 
 CursorTrail's core visualization must not discover, commission, or control Matter accessories, request household fabrics, or retain smart-home topology. Any future companion-lighting integration should be separately opt-in, limited to user-selected devices, use minimal local state, and provide a clear disconnect path. Denial or removal of accessory access must not affect trails, presets, updates, or local settings.
+
+## App Intents boundary
+
+CursorTrail's core visualization must remain fully usable without App Intents, Shortcuts, or voice-trigger integrations. Any future intent should expose only narrow user-invoked actions such as selecting a preset, avoid returning local settings in system surfaces, and confirm changes that affect startup behavior. Removing donated shortcuts or disabling the integration must not alter trails, presets, updates, or stored preferences.
