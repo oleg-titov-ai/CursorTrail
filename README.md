@@ -910,3 +910,7 @@ CursorTrail's core visualization must not install or activate a System Extension
 ## DriverKit boundary
 
 CursorTrail's core visualization must not install DriverKit extensions, communicate with custom hardware drivers, or require elevated approval for device access. Standard pointer events and documented application APIs should cover normal operation. If a future accessory feature needs DriverKit, ship it as a separately reviewed opt-in component with clear removal steps, minimal device scope, and no effect on trails, presets, or local settings when declined.
+
+## Matter accessory boundary
+
+CursorTrail's core visualization must not discover, commission, or control Matter accessories, request household fabrics, or retain smart-home topology. Any future companion-lighting integration should be separately opt-in, limited to user-selected devices, use minimal local state, and provide a clear disconnect path. Denial or removal of accessory access must not affect trails, presets, updates, or local settings.
