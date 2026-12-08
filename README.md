@@ -906,3 +906,7 @@ CursorTrail's core visualization must not require multicast networking, discover
 ## System Extension boundary
 
 CursorTrail's core visualization must not install or activate a System Extension, modify network or endpoint security policy, or require administrator approval. Updates and diagnostics should remain inside the signed application and its documented support directories. If a future feature genuinely needs an extension, ship it as a separately reviewed opt-in component with clear removal steps, and ensure denial does not affect trails, presets, or local settings.
+
+## DriverKit boundary
+
+CursorTrail's core visualization must not install DriverKit extensions, communicate with custom hardware drivers, or require elevated approval for device access. Standard pointer events and documented application APIs should cover normal operation. If a future accessory feature needs DriverKit, ship it as a separately reviewed opt-in component with clear removal steps, minimal device scope, and no effect on trails, presets, or local settings when declined.
