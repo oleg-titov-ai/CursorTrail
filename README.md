@@ -930,3 +930,7 @@ CursorTrail's core visualization must not require CarPlay access, present cursor
 ## Managed Settings boundary
 
 CursorTrail's core visualization must not request Family Controls or Managed Settings authorization, shield other applications, or enforce device-usage restrictions. Presets and startup behavior should remain ordinary user preferences. Any future focus integration must be separately opt-in, avoid exposing application-usage data, and ensure denial or removal does not affect trails, updates, or local settings.
+
+## Background Assets boundary
+
+CursorTrail's core visualization must not depend on privileged Background Assets downloads or silently fetch large effect packs. Optional presets should be user-initiated, integrity-checked, size-bounded, removable, and safe to postpone on constrained networks or storage. Disabling background downloads must not affect built-in trails, updates, licensing, or local settings.
