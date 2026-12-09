@@ -934,3 +934,7 @@ CursorTrail's core visualization must not request Family Controls or Managed Set
 ## Background Assets boundary
 
 CursorTrail's core visualization must not depend on privileged Background Assets downloads or silently fetch large effect packs. Optional presets should be user-initiated, integrity-checked, size-bounded, removable, and safe to postpone on constrained networks or storage. Disabling background downloads must not affect built-in trails, updates, licensing, or local settings.
+
+## External Accessory boundary
+
+CursorTrail's core visualization must not require External Accessory sessions, enumerate connected proprietary devices, or retain accessory identifiers. Standard pointer and application APIs should cover normal operation. If a future lighting accessory integration is added, make it separately opt-in, restrict communication to a user-selected device, and ensure disconnecting or declining access does not affect trails, presets, updates, or local settings.
