@@ -926,3 +926,7 @@ CursorTrail's core visualization must not request Wallet access, enumerate passe
 ## CarPlay boundary
 
 CursorTrail's core visualization must not require CarPlay access, present cursor effects on vehicle displays, or expose local presets through driving interfaces. Any future in-car integration should be separately reviewed, audio-first, limited to non-distracting status controls, and disabled while detailed interaction is unsafe. Lack or denial of CarPlay access must not affect trails, presets, updates, or local settings.
+
+## Managed Settings boundary
+
+CursorTrail's core visualization must not request Family Controls or Managed Settings authorization, shield other applications, or enforce device-usage restrictions. Presets and startup behavior should remain ordinary user preferences. Any future focus integration must be separately opt-in, avoid exposing application-usage data, and ensure denial or removal does not affect trails, updates, or local settings.
