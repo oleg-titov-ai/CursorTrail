@@ -918,3 +918,7 @@ CursorTrail's core visualization must not discover, commission, or control Matte
 ## App Intents boundary
 
 CursorTrail's core visualization must remain fully usable without App Intents, Shortcuts, or voice-trigger integrations. Any future intent should expose only narrow user-invoked actions such as selecting a preset, avoid returning local settings in system surfaces, and confirm changes that affect startup behavior. Removing donated shortcuts or disabling the integration must not alter trails, presets, updates, or stored preferences.
+
+## Wallet boundary
+
+CursorTrail's core visualization must not request Wallet access, enumerate passes, or create payment-related passes. Licensing and receipts should use the platform's ordinary purchase records without exposing pass data. If a future promotional pass is offered, make it separately opt-in with minimal public metadata, and ensure denial or removal does not affect trails, presets, updates, or local settings.
