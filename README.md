@@ -922,3 +922,7 @@ CursorTrail's core visualization must remain fully usable without App Intents, S
 ## Wallet boundary
 
 CursorTrail's core visualization must not request Wallet access, enumerate passes, or create payment-related passes. Licensing and receipts should use the platform's ordinary purchase records without exposing pass data. If a future promotional pass is offered, make it separately opt-in with minimal public metadata, and ensure denial or removal does not affect trails, presets, updates, or local settings.
+
+## CarPlay boundary
+
+CursorTrail's core visualization must not require CarPlay access, present cursor effects on vehicle displays, or expose local presets through driving interfaces. Any future in-car integration should be separately reviewed, audio-first, limited to non-distracting status controls, and disabled while detailed interaction is unsafe. Lack or denial of CarPlay access must not affect trails, presets, updates, or local settings.
