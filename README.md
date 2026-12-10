@@ -954,3 +954,7 @@ CursorTrail must not use ScreenCaptureKit or request screen-recording permission
 ## HID-device access boundary
 
 CursorTrail must not enumerate or open raw HID devices for core trail rendering when standard pointer events provide the required coordinates. Do not collect device serial numbers, vendor or product identifiers, button reports, keyboard data, or historical input streams, and keep the app usable without Input Monitoring permission. Any future device-specific integration must be a separate explicit opt-in with a named purpose, bounded session, revocation path, and no background discovery.
+
+## Metal frame-capture exclusion
+
+Production builds of CursorTrail should not enable Metal or GPU frame capture during ordinary trail rendering. Keep developer capture tools behind an explicit debug workflow, exclude pointer coordinates, application identity, window content, and user settings from exported traces, and remove temporary captures after review. Trail rendering and diagnostics must remain usable without screen-recording permission, developer tooling, or persistent GPU captures.
