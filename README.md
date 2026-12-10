@@ -950,3 +950,7 @@ CursorTrail should not require indefinite background execution after the user qu
 ## ScreenCaptureKit exclusion
 
 CursorTrail must not use ScreenCaptureKit or request screen-recording permission for core trail rendering. The effect should derive only from live pointer coordinates needed for the visible session, without capturing displays, windows, application identity, document content, or audio. A future recording feature would require a separate explicit opt-in, clear recording indicator, bounded output destination, immediate stop control, and full functionality when permission is denied or revoked.
+
+## HID-device access boundary
+
+CursorTrail must not enumerate or open raw HID devices for core trail rendering when standard pointer events provide the required coordinates. Do not collect device serial numbers, vendor or product identifiers, button reports, keyboard data, or historical input streams, and keep the app usable without Input Monitoring permission. Any future device-specific integration must be a separate explicit opt-in with a named purpose, bounded session, revocation path, and no background discovery.
