@@ -946,3 +946,7 @@ CursorTrail's core visualization must not require game-controller discovery, cap
 ## Background Tasks boundary
 
 CursorTrail should not require indefinite background execution after the user quits the app. Any future update check or maintenance task must be bounded, user-visible in settings, free of hidden persistence, and cancelled promptly on termination or feature disablement. Core trail rendering must remain local to the active session, and routine diagnostics should not include cursor coordinates, application names, or document context.
+
+## ScreenCaptureKit exclusion
+
+CursorTrail must not use ScreenCaptureKit or request screen-recording permission for core trail rendering. The effect should derive only from live pointer coordinates needed for the visible session, without capturing displays, windows, application identity, document content, or audio. A future recording feature would require a separate explicit opt-in, clear recording indicator, bounded output destination, immediate stop control, and full functionality when permission is denied or revoked.
