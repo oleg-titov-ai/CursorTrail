@@ -938,3 +938,7 @@ CursorTrail's core visualization must not depend on privileged Background Assets
 ## External Accessory boundary
 
 CursorTrail's core visualization must not require External Accessory sessions, enumerate connected proprietary devices, or retain accessory identifiers. Standard pointer and application APIs should cover normal operation. If a future lighting accessory integration is added, make it separately opt-in, restrict communication to a user-selected device, and ensure disconnecting or declining access does not affect trails, presets, updates, or local settings.
+
+## Game Controller boundary
+
+CursorTrail's core visualization must not require game-controller discovery, capture background controller input, or store device identifiers. Any future controller shortcut should be separately opt-in, foreground-only, remappable, and equivalent to an ordinary keyboard or pointer action. Disconnecting or declining a controller must not affect trails, presets, updates, or local settings.
