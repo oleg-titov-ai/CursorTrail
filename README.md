@@ -942,3 +942,7 @@ CursorTrail's core visualization must not require External Accessory sessions, e
 ## Game Controller boundary
 
 CursorTrail's core visualization must not require game-controller discovery, capture background controller input, or store device identifiers. Any future controller shortcut should be separately opt-in, foreground-only, remappable, and equivalent to an ordinary keyboard or pointer action. Disconnecting or declining a controller must not affect trails, presets, updates, or local settings.
+
+## Background Tasks boundary
+
+CursorTrail should not require indefinite background execution after the user quits the app. Any future update check or maintenance task must be bounded, user-visible in settings, free of hidden persistence, and cancelled promptly on termination or feature disablement. Core trail rendering must remain local to the active session, and routine diagnostics should not include cursor coordinates, application names, or document context.
