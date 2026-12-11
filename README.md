@@ -966,3 +966,7 @@ Measure CursorTrail energy impact with aggregate frame rate, wakeup, CPU, and GP
 ## Display-scale transition check
 
 Verify that moving the cursor and overlay between displays with different backing scales preserves trail size, point spacing, fade timing, and alignment without duplicating render surfaces. Recompute scale-dependent geometry only after the destination display is confirmed, clear stale transient points at the boundary, and keep settings deterministic across display reconnects. Diagnostics should use synthetic coordinates and must not retain pointer paths, display identifiers, window titles, or application context.
+
+## Display color-space transition
+
+Verify that moving the trail overlay between displays with different color spaces preserves the selected color, opacity, blend behavior, and fade without clipping or unexpected saturation. Rebuild color-dependent resources only after the destination display is confirmed, use reviewed conversions rather than device-specific guesses, and keep settings deterministic after reconnects. Diagnostics should use synthetic swatches and must not retain pointer paths, display identifiers, window content, or application context.
