@@ -962,3 +962,7 @@ Production builds of CursorTrail should not enable Metal or GPU frame capture du
 ## Energy-impact diagnostics
 
 Measure CursorTrail energy impact with aggregate frame rate, wakeup, CPU, and GPU counters rather than recording pointer paths or application context. Run diagnostics for a bounded session, label hardware and power-mode assumptions without device identifiers, and remove temporary traces after review. Optimization decisions should preserve visible trail behavior and menu responsiveness without collecting cursor coordinates, window titles, document content, or user identity.
+
+## Display-scale transition check
+
+Verify that moving the cursor and overlay between displays with different backing scales preserves trail size, point spacing, fade timing, and alignment without duplicating render surfaces. Recompute scale-dependent geometry only after the destination display is confirmed, clear stale transient points at the boundary, and keep settings deterministic across display reconnects. Diagnostics should use synthetic coordinates and must not retain pointer paths, display identifiers, window titles, or application context.
