@@ -958,3 +958,7 @@ CursorTrail must not enumerate or open raw HID devices for core trail rendering 
 ## Metal frame-capture exclusion
 
 Production builds of CursorTrail should not enable Metal or GPU frame capture during ordinary trail rendering. Keep developer capture tools behind an explicit debug workflow, exclude pointer coordinates, application identity, window content, and user settings from exported traces, and remove temporary captures after review. Trail rendering and diagnostics must remain usable without screen-recording permission, developer tooling, or persistent GPU captures.
+
+## Energy-impact diagnostics
+
+Measure CursorTrail energy impact with aggregate frame rate, wakeup, CPU, and GPU counters rather than recording pointer paths or application context. Run diagnostics for a bounded session, label hardware and power-mode assumptions without device identifiers, and remove temporary traces after review. Optimization decisions should preserve visible trail behavior and menu responsiveness without collecting cursor coordinates, window titles, document content, or user identity.
