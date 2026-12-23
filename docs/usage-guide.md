@@ -45,7 +45,15 @@ The trail may not appear above every fullscreen app, game, or protected macOS su
 
 ## Resetting Preferences
 
-CursorTrail stores settings locally using UserDefaults. If settings need to be reset, remove the saved preferences from macOS system settings storage or rebuild the app and test with default options.
+CursorTrail stores settings locally using UserDefaults. Rebuilding the app replaces the app bundle but does not intentionally reset the saved preferences.
+
+To restore the default options, quit CursorTrail from the menu bar, then run:
+
+```bash
+defaults delete com.local.cursortrail
+```
+
+This removes saved CursorTrail preferences, including customized trail length, style, and opacity. Launch CursorTrail again to test the default options.
 
 ## Privacy
 
