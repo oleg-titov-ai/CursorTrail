@@ -7,7 +7,8 @@ Use this checklist before publishing a CursorTrail release or portfolio update.
 - [ ] `build.sh` runs successfully on macOS.
 - [ ] `CursorTrail.app` is created.
 - [ ] The application binary exists at `CursorTrail.app/Contents/MacOS/CursorTrail`.
-- [ ] `Info.plist` is valid.
+- [ ] `Info.plist` is valid (`plutil -lint CursorTrail.app/Contents/Info.plist`).
+- [ ] Verify the final local bundle with `codesign --verify --deep --strict CursorTrail.app` from the repository root.
 - [ ] GitHub Actions build workflow is green.
 
 ## App Behavior
