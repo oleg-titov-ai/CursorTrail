@@ -4,14 +4,14 @@ This guide explains the basic CursorTrail workflow for users and reviewers.
 
 ## Build the App
 
-Run the build script from the repository root.
+Quit any running CursorTrail instance, then run the build script from the repository root.
 
 ```bash
 chmod +x build.sh
 ./build.sh
 ```
 
-After a successful build, the repository will contain a local `CursorTrail.app` bundle.
+The build script replaces the previous local `CursorTrail.app` bundle and verifies its ad-hoc signature. Proceed to launch only after the script reports a successful build.
 
 ## Launch
 
