@@ -13,13 +13,18 @@ Use this checklist before publishing a CursorTrail release or portfolio update.
 
 ## App Behavior
 
-- [ ] The menu-bar icon appears after launch.
+- [ ] The menu-bar icon appears after launch and offers Quit.
+- [ ] The fixed blue trail fades smoothly as the pointer moves.
+- [ ] Overlays do not intercept clicks on underlying windows.
+- [ ] Quit closes the app cleanly and removes all trail overlays.
+
+### Future feature checks
+
+Leave these untested until the controls are implemented (see the [README](../README.md)):
+
 - [ ] Enable and disable actions work.
-- [ ] Trail length options work.
-- [ ] Trail style options work.
-- [ ] Opacity options work.
+- [ ] Trail length, style, and opacity options work.
 - [ ] Settings persist after app restart.
-- [ ] Quit closes the app cleanly.
 
 ## macOS Compatibility
 
@@ -41,7 +46,7 @@ Use this checklist before publishing a CursorTrail release or portfolio update.
 - [ ] The app does not use analytics.
 - [ ] The app does not call external APIs.
 - [ ] No secrets or credentials are included.
-- [ ] Local settings are stored only on the user device.
+- [ ] No cursor activity is recorded or transmitted; any future persisted preferences must remain on the device.
 
 ## Release Packaging
 
