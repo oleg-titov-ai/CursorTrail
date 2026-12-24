@@ -13,8 +13,6 @@ Launch CursorTrail
       ↓
 menu-bar icon appears
       ↓
-select trail style and length
-      ↓
 move the mouse
       ↓
 transparent overlay draws fading trail
@@ -27,17 +25,14 @@ transparent overlay draws fading trail
 - no accounts or cloud services;
 - no analytics or tracking;
 - no external dependencies;
-- settings stored locally;
+- no persisted trail preferences in the current version;
 - simple build process.
 
 ## Main Features
 
-- Classic, Glow, and Dots trail styles;
-- Short, Medium, and Long trail lengths;
-- adjustable opacity;
-- enable or disable from the menu bar;
-- multi-display support;
-- saved preferences with UserDefaults;
+- fixed blue fading-dot trail;
+- menu-bar status and Quit action;
+- click-through overlays for screens present at launch;
 - ad-hoc local signing during build.
 
 ## Technical Design
@@ -47,10 +42,9 @@ CursorTrail uses:
 - Swift;
 - AppKit and Cocoa;
 - QuartzCore;
-- `NSStatusItem` for menu-bar controls;
-- a transparent overlay window;
-- custom drawing and timed fading;
-- UserDefaults for local preferences.
+- `NSStatusItem` for menu-bar status and Quit;
+- a transparent overlay window per screen at launch;
+- custom drawing and a nominal 60 Hz timer; pointer samples older than 0.5 seconds are discarded.
 
 ## Portfolio Value
 
@@ -61,10 +55,11 @@ The repository demonstrates:
 - custom rendering;
 - transparent window management;
 - menu-bar application design;
-- local settings persistence;
 - shell-based application packaging.
 
 ## Possible Product Evolution
+
+The following capabilities are planned rather than implemented in the current source: selectable styles, trail length and opacity, an enable/disable control, saved preferences, and display-topology refresh.
 
 1. launch at login;
 2. custom colors;
