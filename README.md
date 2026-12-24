@@ -37,14 +37,13 @@ CursorTrail рисует аккуратный шлейф за курсором �
 
 - 🖱️ Smooth fading cursor trail / плавный шлейф за курсором
 - 🧊 Classic nostalgic Windows-style effect / ностальгический эффект как в Windows 2000-х
-- 🌗 Trail styles: Classic, Glow, Dots / стили: Classic, Glow, Dots
-- 📏 Trail length: Short, Medium, Long / длина: Short, Medium, Long
-- 👻 Adjustable opacity / настройка прозрачности
-- 🖥️ Multi-display support / поддержка нескольких мониторов
-- 📌 Menu-bar controls / управление из menu bar
-- 💾 Settings saved with UserDefaults / настройки сохраняются
+- 🔵 Fixed blue fading-dot trail / синий затухающий шлейф из точек
+- 🖥️ Overlays for displays present at launch / оверлеи для экранов при запуске
+- 📌 Menu-bar status and Quit action / значок в menu bar и выход
 - 🚫 No external dependencies / без внешних зависимостей
 - ⚡ Lightweight native macOS app / лёгкое нативное приложение
+
+Planned, not present in the current Swift implementation: selectable trail styles, length, opacity, enable/disable control, and saved preferences. / Планируются: выбор стиля, длины и прозрачности, переключатель эффекта и сохранение настроек.
 
 ---
 
@@ -112,15 +111,9 @@ open CursorTrail.app
 
 CursorTrail lives in the macOS menu bar.
 
-Доступные настройки:
+The current menu shows a status item and Quit. See the [usage guide](docs/usage-guide.md) for a first-use check.
 
-- Enable / Disable trail
-- Trail length: Short / Medium / Long
-- Trail style: Classic / Glow / Dots
-- Opacity: Low / Medium / High
-- Quit
-
-Settings are saved automatically.
+В текущей версии меню показывает статус и пункт Quit.
 
 ---
 
@@ -142,9 +135,8 @@ The app uses standard macOS APIs:
 - NSStatusItem
 - transparent overlay window
 - custom drawing
-- UserDefaults
 
-Приложение написано максимально просто: один Swift-файл, menu-bar интерфейс, прозрачное окно для отрисовки и сохранение настроек через UserDefaults.
+Приложение написано максимально просто: один Swift-файл, menu-bar интерфейс и прозрачные окна для отрисовки.
 
 ---
 
@@ -170,11 +162,7 @@ Quit CursorTrail from the menu bar, then remove the app:
 rm -rf CursorTrail.app
 ```
 
-Remove saved settings:
-
-```bash
-defaults delete com.local.cursortrail
-```
+The current source does not persist custom trail preferences, so no preference reset is required.
 
 ---
 
