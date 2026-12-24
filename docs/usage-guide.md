@@ -35,6 +35,8 @@ The current checked-in [`CursorTrail.swift`](../CursorTrail.swift) creates a men
 
 The trail may not appear above every fullscreen app, game, or protected macOS surface. This limitation is expected for a lightweight overlay-window utility.
 
+Overlays are created for the displays present at launch. If a monitor is connected, disconnected, or rearranged while CursorTrail is running, quit from the menu bar and reopen `CursorTrail.app` to rebuild the overlay layout. Automatic display-topology refresh is not implemented in the current revision.
+
 ## Resetting Preferences
 
 The current source does not load or save custom trail preferences. No preference reset is required to test the fixed default appearance. If configurable settings are added in a future revision, document their storage and reset procedure alongside the new controls.
