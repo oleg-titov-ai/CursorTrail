@@ -21,23 +21,15 @@ CursorTrail is a menu-bar app. It does not open a normal application window.
 
 ## Menu Controls
 
-The menu-bar menu contains controls for:
-
-- enabling or disabling the trail;
-- selecting trail length;
-- selecting trail style;
-- selecting opacity;
-- quitting the app.
+The current checked-in [`CursorTrail.swift`](../CursorTrail.swift) creates a menu-bar status item and a Quit action. The trail is enabled automatically with a fixed blue, fading-dot appearance; length, style, opacity, and enable/disable menu controls are planned options rather than controls in this revision.
 
 ## Recommended First Test
 
 1. Build the app.
-2. Launch the app.
-3. Enable the trail.
-4. Choose the Classic style.
-5. Set length to Medium.
-6. Set opacity to High.
-7. Move the cursor across normal desktop windows.
+2. Launch the app and confirm the menu-bar status item appears.
+3. Move the cursor across normal desktop windows and observe the fading trail.
+4. Confirm clicks still reach the underlying windows.
+5. Select Quit and confirm the trail disappears.
 
 ## Known Behavior
 
@@ -45,15 +37,7 @@ The trail may not appear above every fullscreen app, game, or protected macOS su
 
 ## Resetting Preferences
 
-CursorTrail stores settings locally using UserDefaults. Rebuilding the app replaces the app bundle but does not intentionally reset the saved preferences.
-
-To restore the default options, quit CursorTrail from the menu bar, then run:
-
-```bash
-defaults delete com.local.cursortrail
-```
-
-This removes saved CursorTrail preferences, including customized trail length, style, and opacity. Launch CursorTrail again to test the default options.
+The current source does not load or save custom trail preferences. No preference reset is required to test the fixed default appearance. If configurable settings are added in a future revision, document their storage and reset procedure alongside the new controls.
 
 ## Privacy
 
