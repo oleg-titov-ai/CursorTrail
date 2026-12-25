@@ -75,6 +75,10 @@ xcode-select --install
 
 Нужны только Command Line Tools от Apple. Полный Xcode не обязателен.
 
+The build script declares macOS 11.0 in the bundle's `LSMinimumSystemVersion`. This metadata alone does not establish runtime compatibility; record the actual macOS version and architecture for each build and launch check.
+
+Скрипт указывает macOS 11.0 в метаданных приложения, но это не подтверждает совместимость. При проверке сборки и запуска фиксируйте фактическую версию macOS и архитектуру.
+
 ---
 
 ## 🚀 Build and run / Сборка и запуск
