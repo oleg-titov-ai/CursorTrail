@@ -8,13 +8,12 @@ La aplicación vive en la barra de menús, funciona de forma local y no necesita
 
 ## Funciones
 
-- estilos Classic, Glow y Dots;
-- longitud Short, Medium y Long;
-- opacidad ajustable;
-- activación y desactivación desde la barra de menús;
-- soporte para varias pantallas;
-- preferencias guardadas con UserDefaults;
+- estela azul fija de puntos que se desvanecen;
+- indicador de estado y opción de salir en la barra de menús;
+- ventanas transparentes que no interceptan los clics, para las pantallas presentes al iniciar;
 - compilación mediante un script shell.
+
+Funciones previstas, aún no implementadas: selección de estilo, longitud y opacidad, control para activar o desactivar la estela y preferencias persistentes. Si cambia la disposición de pantallas, hay que cerrar y volver a abrir la aplicación.
 
 ## Tecnologías
 
@@ -27,7 +26,7 @@ La aplicación vive en la barra de menús, funciona de forma local y no necesita
 
 ## Privacidad
 
-CursorTrail no utiliza analítica, APIs externas, cuentas ni servicios en la nube. Toda la configuración se guarda localmente.
+CursorTrail no utiliza analítica, APIs externas, cuentas ni servicios en la nube. Las muestras del puntero se mantienen temporalmente en memoria; la versión actual no guarda preferencias personalizadas. Consulta la [guía de uso](usage-guide.md) para comprobar el comportamiento actual.
 
 ## Valor del proyecto
 
