@@ -4,7 +4,6 @@ Small improvements to consider next.
 
 ## Short Term
 
-- Extend the existing README usage-guide link with links to the product overview and release checklist.
 - Refresh the existing `docs/screenshots/preview-menu.png` against the current status-and-Quit menu; label any mockups of planned controls.
 - Add a short visual demo of the fixed blue fading trail.
 - Implement automatic display-topology refresh; the current version creates overlays only at launch, so the [usage guide](usage-guide.md) recommends relaunching after layout changes.

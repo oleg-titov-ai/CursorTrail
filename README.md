@@ -115,7 +115,7 @@ open CursorTrail.app
 
 CursorTrail lives in the macOS menu bar.
 
-The current menu shows a status item and Quit. See the [usage guide](docs/usage-guide.md) for a first-use check.
+The current menu shows a status item and Quit. See the [usage guide](docs/usage-guide.md) for a first-use check, the [product overview](docs/product-overview.md) for current scope, and the [release checklist](docs/release-checklist.md) for build and compatibility verification.
 
 В текущей версии меню показывает статус и пункт Quit.
 
