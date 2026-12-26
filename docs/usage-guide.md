@@ -11,7 +11,14 @@ chmod +x build.sh
 ./build.sh
 ```
 
-The build script replaces the previous local `CursorTrail.app` bundle and verifies its ad-hoc signature. Proceed to launch only after the script reports a successful build.
+The build script replaces the previous local `CursorTrail.app` bundle and verifies its ad-hoc signature. Proceed to launch only after the script reports a successful build. If the bundle does not launch, recheck its metadata and signature from the repository root:
+
+```bash
+plutil -lint CursorTrail.app/Contents/Info.plist
+codesign --verify --deep --strict CursorTrail.app
+```
+
+These checks validate local bundle metadata and signature integrity only; they do not establish notarization or runtime compatibility. Keep any troubleshooting output with machine-specific paths local.
 
 ## Launch
 
