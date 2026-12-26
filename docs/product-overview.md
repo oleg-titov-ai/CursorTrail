@@ -44,7 +44,9 @@ CursorTrail uses:
 - QuartzCore;
 - `NSStatusItem` for menu-bar status and Quit;
 - a transparent overlay window per screen at launch;
-- custom drawing and a nominal 60 Hz timer; pointer samples older than 0.5 seconds are discarded.
+- custom drawing and a nominal 60 Hz timer; on each tick, pointer samples older than 0.5 seconds are discarded.
+
+The current [`CursorTrail.swift`](../CursorTrail.swift) keeps recent pointer coordinates and timestamps in memory, converts them to each overlay's local coordinates, and renders 12-point blue dots with fading opacity. The timer rate is a target, not a measured frame-rate guarantee.
 
 ## Portfolio Value
 
@@ -71,4 +73,4 @@ The following capabilities are planned rather than implemented in the current so
 
 ## Privacy
 
-CursorTrail runs locally and does not use accounts, tokens, remote servers, analytics, or external APIs.
+CursorTrail runs locally and does not use accounts, tokens, remote servers, analytics, or external APIs. Recent pointer samples are transient rendering state; the current source does not write them to disk or transmit them. No saved cursor history is needed for the effect.
