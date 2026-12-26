@@ -9,7 +9,7 @@ Use this checklist before publishing a CursorTrail release or portfolio update.
 - [ ] The application binary exists at `CursorTrail.app/Contents/MacOS/CursorTrail`.
 - [ ] `Info.plist` is valid (`plutil -lint CursorTrail.app/Contents/Info.plist`).
 - [ ] Verify the final local bundle with `codesign --verify --deep --strict CursorTrail.app` from the repository root.
-- [ ] GitHub Actions build workflow is green.
+- [ ] The [GitHub Actions build workflow](../.github/workflows/build.yml) is green for the intended commit. It compiles on `macos-latest`, checks the executable and validates `Info.plist`; the script also verifies the ad-hoc signature. It does not launch the app or test pointer behavior.
 
 ## App Behavior
 
@@ -28,7 +28,7 @@ Leave these untested until the controls are implemented (see the [README](../REA
 
 ## macOS Compatibility
 
-- [ ] Tested on the target macOS version.
+- [ ] Record the actual macOS version and architecture for each manual launch test separately from the CI runner; a green build or minimum-version bundle metadata is not evidence of runtime compatibility.
 - [ ] Fullscreen behavior is documented.
 - [ ] Multi-display behavior is checked.
 - [ ] Accessibility or privacy prompts are understood.
