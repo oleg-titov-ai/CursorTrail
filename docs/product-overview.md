@@ -4,7 +4,7 @@
 
 CursorTrail is a lightweight native macOS utility that adds a smooth visual trail behind the mouse cursor.
 
-The project recreates a nostalgic desktop effect in a modern menu-bar application while keeping the implementation small, readable, and dependency-free.
+The project recreates a nostalgic desktop effect in a modern menu-bar application with a small source footprint and no third-party package dependencies. The [build script](../build.sh) still requires the macOS Swift compiler and Apple system frameworks; minimal resource usage is a design goal, not a measured CPU or memory benchmark.
 
 ## User Experience
 
@@ -21,7 +21,7 @@ transparent overlay draws fading trail
 ## Product Principles
 
 - native macOS implementation;
-- minimal resource usage;
+- minimal resource usage as a design goal;
 - no accounts or cloud services;
 - no analytics or tracking;
 - no external dependencies;
