@@ -46,7 +46,7 @@ Leave these untested until the controls are implemented (see the [README](../REA
 - [ ] The app does not use analytics.
 - [ ] The app does not call external APIs.
 - [ ] No secrets or credentials are included.
-- [ ] No cursor activity is recorded or transmitted; any future persisted preferences must remain on the device.
+- [ ] Confirm pointer coordinates and timestamps are used only for the transient in-memory trail, never written to disk or transmitted. The current [source](../CursorTrail.swift) samples the pointer continuously and prunes points older than 0.5 seconds on each timer tick; do not describe that as a persistent activity log. Any future persisted preferences must remain on the device.
 
 ## Release Packaging
 
