@@ -4,7 +4,7 @@
 
 **CursorTrail** es una pequeña aplicación nativa para macOS que añade una estela suave detrás del cursor del ratón.
 
-La aplicación vive en la barra de menús, funciona de forma local y no necesita cuentas, servidores, tokens ni bibliotecas externas.
+La aplicación vive en la barra de menús, funciona de forma local y no necesita cuentas, servidores, tokens ni paquetes de terceros. La compilación requiere el compilador Swift y los frameworks del sistema macOS; consulta el [script de compilación](../build.sh).
 
 ## Funciones
 
@@ -27,6 +27,8 @@ Funciones previstas, aún no implementadas: selección de estilo, longitud y opa
 ## Privacidad
 
 CursorTrail no utiliza analítica, APIs externas, cuentas ni servicios en la nube. Las muestras del puntero se mantienen temporalmente en memoria; la versión actual no guarda preferencias personalizadas. Consulta la [guía de uso](usage-guide.md) para comprobar el comportamiento actual.
+
+El temporizador tiene una frecuencia nominal de 60 Hz y elimina las muestras de más de 0,5 segundos en cada actualización. Estos valores describen el código, no una medición de rendimiento. Consulta la [descripción técnica](product-overview.md) para conocer los límites actuales.
 
 ## Valor del proyecto
 
