@@ -15,19 +15,20 @@ The format is based on Keep a Changelog, and the project follows semantic versio
 ### Planned
 
 - Launch at login.
-- Custom trail colors.
+- Selectable Classic, Glow, and Dots trail styles and custom colors.
+- Selectable trail lengths, adjustable opacity, and local settings persistence.
+- Automatic display-topology refresh.
 - Signed and notarized release build.
 - DMG installer.
 
-## [1.0.0] - Initial portfolio release
+## [1.0.0] - Current local bundle version
+
+This is the version declared by `build.sh`, not a confirmed published release. As of the current documentation review, no Git tags or GitHub releases are present. The following reflects the checked-in source; selectable styles, length, opacity and persistent settings are listed as planned because they are not implemented in this revision.
 
 ### Added
 
-- Native Swift menu-bar application.
-- Classic, Glow, and Dots trail styles.
-- Short, Medium, and Long trail lengths.
-- Adjustable opacity.
-- Multi-display support.
-- Local settings persistence with UserDefaults.
+- Native Swift menu-bar application with status and Quit actions.
+- Fixed blue fading-dot trail.
+- Click-through overlays for displays present at launch.
 - Shell-based build script.
 - Ad-hoc local code signing.
