@@ -16,13 +16,14 @@ Before opening an issue:
 
 - short problem description;
 - steps to reproduce;
-- macOS version;
+- macOS version and CPU architecture (Apple silicon or Intel);
+- for build issues, the Swift version from `swiftc --version` and the relevant sanitized error line; for launch issues, the architecture of the local bundle executable from `file CursorTrail.app/Contents/MacOS/CursorTrail` (run from the repository root);
 - source commit or release version;
 - whether the issue occurs with one or multiple displays;
 - whether the display layout changed after launch;
 - whether quitting and relaunching with the final layout resolves it.
 
-The current version uses a fixed blue fading trail and has no selectable style, length, or opacity settings. Report those settings only when testing a future revision that actually provides them.
+The current version uses a fixed blue fading trail and has no selectable style, length, or opacity settings. Report those settings only when testing a future revision that actually provides them. For the current revision, describe pointer motion, fading, click-through and Quit behavior instead of selecting a trail option.
 
 ## What Not to Include
 
