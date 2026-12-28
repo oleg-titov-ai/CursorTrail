@@ -24,8 +24,8 @@ body:
       placeholder: |
         1. Build the app
         2. Open CursorTrail.app
-        3. Select a trail option
-        4. Observe the issue
+        3. Move the pointer across a normal desktop window
+        4. Observe the trail, fading, or click-through issue
     validations:
       required: true
 
@@ -45,7 +45,6 @@ body:
         - App launch
         - Menu-bar controls
         - Trail rendering
-        - Settings persistence
         - Fullscreen behavior
         - Multi-display behavior
         - Build script
@@ -57,7 +56,7 @@ body:
     id: details
     attributes:
       label: Extra details
-      description: Add safe notes, selected trail style, selected opacity, or build output.
+      description: Include Apple silicon or Intel, source commit, display layout, and relevant sanitized build output.
 
   - type: checkboxes
     id: checks
