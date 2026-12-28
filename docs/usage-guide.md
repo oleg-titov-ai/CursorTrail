@@ -36,7 +36,7 @@ The current checked-in [`CursorTrail.swift`](../CursorTrail.swift) creates a men
 2. Launch the app and confirm the menu-bar status item appears.
 3. Move the cursor across normal desktop windows and observe the fading trail.
 4. Stop moving the cursor and confirm the older trail fades while a dot remains near the stationary pointer. The source samples pointer position continuously, with a nominal 60 Hz timer and a 0.5-second point lifetime; these constants describe the implementation, not measured frame-rate performance.
-5. Confirm clicks still reach the underlying windows.
+5. Confirm clicks still reach the underlying windows. If multiple displays are available, launch with the final layout already configured, move the pointer between displays (including a display arranged left of or below the primary display if applicable), and check trail alignment and click-through on each. Record the layout, not pointer coordinates.
 6. Select Quit and confirm the trail disappears.
 
 ## Known Behavior
