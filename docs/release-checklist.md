@@ -50,7 +50,8 @@ Leave these untested until the controls are implemented (see the [README](../REA
 
 ## Release Packaging
 
-- [ ] Version number is selected.
+- [ ] Version number is selected and matches both `CFBundleVersion` and `CFBundleShortVersionString` in the generated `Info.plist` (both are currently fixed at `1.0.0` in `build.sh`).
+- [ ] Inspect binary architecture with `file CursorTrail.app/Contents/MacOS/CursorTrail` from the repository root before labelling a release. The build script has no explicit multi-architecture target or universal-binary packaging step.
 - [ ] Release notes are prepared.
 - [ ] Signed or ad-hoc signing status is clear.
 - [ ] DMG packaging status is clear.
