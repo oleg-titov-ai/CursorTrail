@@ -9,7 +9,7 @@ Use this checklist before publishing a CursorTrail release or portfolio update.
 - [ ] The application binary exists at `CursorTrail.app/Contents/MacOS/CursorTrail`.
 - [ ] `Info.plist` is valid (`plutil -lint CursorTrail.app/Contents/Info.plist`).
 - [ ] Verify the final local bundle with `codesign --verify --deep --strict CursorTrail.app` from the repository root.
-- [ ] The [GitHub Actions build workflow](../.github/workflows/build.yml) is green for the intended commit. It compiles on `macos-latest`, checks the executable and validates `Info.plist`; the script also verifies the ad-hoc signature. It does not launch the app or test pointer behavior.
+- [ ] Check the [GitHub Actions build workflow](../.github/workflows/build.yml): it builds on `macos-latest` for pushes to `main` with changes outside the ignored paths and pull requests targeting `main`, while pushes changing only Markdown or `docs/` paths are filtered out. For documentation-only updates, record that no new push build is expected rather than treating an earlier build as a fresh result. For a release, verify a build of the intended source revision and complete the local checks above. CI checks the executable, bundle metadata and ad-hoc signature through the build script; it does not launch the app or test pointer behavior.
 
 ## App Behavior
 
