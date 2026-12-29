@@ -28,7 +28,7 @@ Funciones previstas, aún no implementadas: selección de estilo, longitud y opa
 
 CursorTrail no utiliza analítica, APIs externas, cuentas ni servicios en la nube. Las muestras del puntero se mantienen temporalmente en memoria; la versión actual no guarda preferencias personalizadas. Consulta la [guía de uso](usage-guide.md) para comprobar el comportamiento actual.
 
-El temporizador tiene una frecuencia nominal de 60 Hz y elimina las muestras de más de 0,5 segundos en cada actualización. Estos valores describen el código, no una medición de rendimiento. Consulta la [descripción técnica](product-overview.md) para conocer los límites actuales.
+El temporizador tiene una frecuencia nominal de 60 Hz y elimina las muestras de más de 0,5 segundos en cada actualización. Como sigue tomando muestras aunque el puntero esté quieto, la estela anterior se desvanece pero puede permanecer un punto azul junto al cursor. Estos valores describen el código, no una medición de rendimiento. Consulta la [descripción técnica](product-overview.md) para conocer los límites actuales.
 
 ## Valor del proyecto
 
