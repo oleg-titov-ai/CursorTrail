@@ -27,7 +27,7 @@ Do not commit:
 
 ## Reporting a Security Issue
 
-Open a GitHub issue with a safe description of the problem. Do not attach private files, certificates, credentials, or screenshots containing personal information.
+Open a GitHub issue with a safe description of the problem. Include the affected public version or commit and a minimal reproduction using a clean demo environment. Do not attach private files, certificates, credentials, or screenshots containing personal information. If detailed reproduction would disclose sensitive information or enable exploitation, request a private reporting channel before sharing those details.
 
 ## Build and Release Notes
 
