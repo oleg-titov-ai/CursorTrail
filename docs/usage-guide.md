@@ -41,7 +41,7 @@ The current checked-in [`CursorTrail.swift`](../CursorTrail.swift) creates a men
 
 ## Known Behavior
 
-The trail may not appear above every fullscreen app, game, or protected macOS surface. This limitation is expected for a lightweight overlay-window utility.
+The trail may not appear above every fullscreen app, game, or protected macOS surface. This limitation is expected for a lightweight overlay-window utility. The overlay windows request `.canJoinAllSpaces` and `.stationary`; for a local compatibility check, switch between two ordinary desktop Spaces and verify the trail alignment and click-through in each. These window flags are not evidence of compatibility with fullscreen or protected surfaces.
 
 Overlays are created for the displays present at launch. If a monitor is connected, disconnected, or rearranged while CursorTrail is running, quit from the menu bar and reopen `CursorTrail.app` to rebuild the overlay layout. Automatic display-topology refresh is not implemented in the current revision.
 
