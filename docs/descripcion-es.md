@@ -19,10 +19,11 @@ Funciones previstas, aún no implementadas: selección de estilo, longitud y opa
 
 - Swift
 - AppKit / Cocoa
-- QuartzCore
+- QuartzCore (enlazado por el script de compilación)
 - NSStatusItem
 - ventana transparente superpuesta
-- dibujo personalizado
+- muestreo periódico de la posición del puntero mediante `Timer` y `NSEvent.mouseLocation`
+- dibujo de los puntos con `NSView` y `NSBezierPath`
 
 ## Privacidad
 
