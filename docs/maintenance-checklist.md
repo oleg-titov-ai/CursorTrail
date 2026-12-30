@@ -4,7 +4,7 @@ After macOS or Xcode updates, rebuild from a clean checkout and verify the trail
 
 Confirm the trail remains usable with reduced motion and increased contrast accessibility settings enabled.
 
-Verify CPU usage returns to normal idle levels when the pointer remains stationary.
+Measure idle CPU use with the pointer stationary and compare it with a moving-pointer sample under the same display layout. The current timer continues sampling at a nominal 60 Hz even when the pointer stops, so do not claim idle rendering stops; record observed resource usage rather than an assumed target.
 
 Confirm the app exits cleanly without leaving a background process after disabling launch at login.
 
@@ -16,7 +16,7 @@ Revoke and re-grant the required macOS permission once before release to verify 
 
 After one sleep-and-wake cycle, confirm the trail resumes correctly and saved settings remain unchanged.
 
-Disconnect and reconnect an external display once to verify the trail restores without restarting the app.
+After disconnecting, reconnecting or rearranging displays, quit and relaunch as described in the [usage guide](usage-guide.md#known-behavior). Automatic restoration without relaunch is a future-feature check.
 
 Confirm the trail remains aligned after changing the relative arrangement of connected displays.
 
