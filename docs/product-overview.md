@@ -24,7 +24,7 @@ transparent overlay draws fading trail
 - minimal resource usage as a design goal;
 - no accounts or cloud services;
 - no analytics or tracking;
-- no external dependencies;
+- no third-party package dependencies (the build uses macOS system frameworks);
 - no persisted trail preferences in the current version;
 - simple build process.
 
@@ -53,7 +53,7 @@ The current [`CursorTrail.swift`](../CursorTrail.swift) keeps recent pointer coo
 The repository demonstrates:
 
 - native macOS development;
-- event handling;
+- periodic pointer-position sampling and menu actions;
 - custom rendering;
 - transparent window management;
 - menu-bar application design;
