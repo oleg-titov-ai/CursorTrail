@@ -11,7 +11,7 @@ chmod +x build.sh
 ./build.sh
 ```
 
-The build script replaces the previous local `CursorTrail.app` bundle and verifies its ad-hoc signature. Proceed to launch only after the script reports a successful build. If the bundle does not launch, recheck its metadata and signature from the repository root:
+The build script replaces the previous local `CursorTrail.app` bundle and verifies its ad-hoc signature. After its prerequisite checks, it removes the previous bundle before compiling; a failed build may therefore leave a partial bundle rather than the previous working app. Proceed to launch only after the script reports a successful build. If the bundle does not launch, recheck its metadata and signature from the repository root:
 
 ```bash
 plutil -lint CursorTrail.app/Contents/Info.plist
@@ -37,7 +37,7 @@ The current checked-in [`CursorTrail.swift`](../CursorTrail.swift) creates a men
 3. Move the cursor across normal desktop windows and observe the fading trail.
 4. Stop moving the cursor and confirm the older trail fades while a dot remains near the stationary pointer. The source samples pointer position continuously, with a nominal 60 Hz timer and a 0.5-second point lifetime; these constants describe the implementation, not measured frame-rate performance.
 5. Confirm clicks still reach the underlying windows. If multiple displays are available, launch with the final layout already configured, move the pointer between displays (including a display arranged left of or below the primary display if applicable), and check trail alignment and click-through on each. Record the layout, not pointer coordinates.
-6. Select Quit and confirm the trail disappears.
+6. Select Quit and confirm the trail and menu-bar icon disappear. Relaunch once and repeat the check to catch leftover or duplicate overlays.
 
 ## Known Behavior
 
