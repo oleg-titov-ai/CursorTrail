@@ -22,9 +22,13 @@ These checks validate local bundle metadata and signature integrity only; they d
 
 ## Launch
 
-Open the generated app bundle from Finder or with the macOS `open` command.
+Open the generated app bundle from Finder or run the following command from the repository root:
 
-CursorTrail is a menu-bar app. It does not open a normal application window.
+```bash
+open CursorTrail.app
+```
+
+CursorTrail is a menu-bar app, not a regular Dock application. The build sets `LSUIElement` to true and the source selects the accessory activation policy; look for the menu-bar status item rather than a normal application window or Dock icon.
 
 ## Menu Controls
 
