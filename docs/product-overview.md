@@ -40,8 +40,8 @@ transparent overlay draws fading trail
 CursorTrail uses:
 
 - Swift;
-- AppKit and Cocoa;
-- QuartzCore;
+- AppKit APIs through the `Cocoa` import;
+- QuartzCore linked by the build script (the current Swift source does not import it or call it directly);
 - `NSStatusItem` for menu-bar status and Quit;
 - a transparent overlay window per screen at launch;
 - custom drawing and a nominal 60 Hz timer; on each tick, pointer samples older than 0.5 seconds are discarded.
