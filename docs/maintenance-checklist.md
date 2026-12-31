@@ -1,6 +1,6 @@
 # Maintenance checklist
 
-After macOS or Xcode updates, rebuild from a clean checkout and verify the trail, menu-bar controls, saved settings, and multi-display behavior.
+After macOS or Xcode updates, rebuild from a clean checkout and verify the fixed trail, status-and-Quit menu, and multi-display behavior. The [current source](../CursorTrail.swift) has no settings persistence, enable/disable control or launch-at-login option; checks for those behaviors below are future-feature criteria.
 
 Confirm the trail remains usable with reduced motion and increased contrast accessibility settings enabled.
 
@@ -12,7 +12,7 @@ Test pointer transitions between displays with different scaling settings to cat
 
 Launch once with a clean preferences profile before release to confirm defaults are usable and no old local state is required.
 
-Revoke and re-grant the required macOS permission once before release to verify the app recovers without reinstalling or losing preferences.
+Record any macOS permission prompts actually observed during a local launch test; do not assume a permission is required or change unrelated permissions. If a later revision explicitly requires one, verify recovery after denial and re-granting in a controlled local test.
 
 After one sleep-and-wake cycle, confirm the trail resumes correctly and saved settings remain unchanged.
 
