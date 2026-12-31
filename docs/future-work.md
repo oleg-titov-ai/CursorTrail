@@ -7,10 +7,7 @@ Small improvements to consider next.
 - Refresh the existing `docs/screenshots/preview-menu.png` against the current status-and-Quit menu; label any mockups of planned controls.
 - Add a short visual demo of the fixed blue fading trail.
 - Implement automatic display-topology refresh; the current version creates overlays only at launch, so the [usage guide](usage-guide.md) recommends relaunching after layout changes.
-- Add a regression check that coalesces duplicate display notifications and ignores stale topology generations.
-- Add a regression check that disable or quit wins over queued topology refreshes so overlays cannot reappear afterward.
-- Add a regression check that unchanged displays keep their existing overlay instances during a coalesced topology refresh.
-- Add a regression check for a rapid display-scale change followed by disconnect, ensuring no overlay remains bound to the removed screen.
+- Once automatic topology refresh is implemented, add regression coverage for duplicate notifications and stale generations, preserving overlays for unchanged displays, disable or Quit during a queued refresh, and a scale change followed by disconnect (no overlay should survive on the removed screen). These are acceptance scenarios for the future feature, not tests of the current launch-only layout.
 
 ## Medium Term
 
