@@ -14,9 +14,7 @@ Record any macOS permission prompts actually observed during a local launch test
 
 After one sleep-and-wake cycle, confirm the fixed trail resumes correctly.
 
-After disconnecting, reconnecting or rearranging displays, quit and relaunch as described in the [usage guide](usage-guide.md#known-behavior). Automatic restoration without relaunch is a future-feature check.
-
-Confirm the trail remains aligned after changing the relative arrangement of connected displays.
+After disconnecting, reconnecting or changing the relative arrangement of displays, quit and relaunch as described in the [usage guide](usage-guide.md#known-behavior). Check trail alignment and edge clipping on each connected display after relaunch. Automatic restoration without relaunch is a future-feature check.
 
 Confirm rapid pointer movement does not cause unbounded trail growth or sustained CPU usage after movement stops.
 
