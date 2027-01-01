@@ -23,7 +23,7 @@ Before opening an issue:
 - whether the display layout changed after launch;
 - whether quitting and relaunching with the final layout resolves it.
 
-Use the repository's [Bug report template](.github/ISSUE_TEMPLATE/bug_report.yml) when reporting a reproducible issue. If reproducing on a release or older revision, identify it and state whether the latest `main` was actually tested; do not mark that check complete based on a different build.
+Use the repository's [Bug report template](.github/ISSUE_TEMPLATE/bug_report.yml) when reporting a reproducible issue. If reproducing on a release or older revision, identify it and rebuild the latest `main` when possible. The bug report form requires confirmation that `main` was tested: if you cannot perform that check, keep the reproduction details locally for now rather than marking it complete based on a different build.
 
 The current version uses a fixed blue fading trail and has no selectable style, length, or opacity settings. Report those settings only when testing a future revision that actually provides them. For the current revision, describe pointer motion, fading, click-through and Quit behavior instead of selecting a trail option.
 
