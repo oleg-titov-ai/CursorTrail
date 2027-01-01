@@ -55,4 +55,4 @@ The current source does not load or save custom trail preferences. No preference
 
 ## Privacy
 
-CursorTrail runs locally and does not use accounts, analytics, external APIs, cloud services, or remote servers.
+CursorTrail runs locally and does not use accounts, analytics, external APIs, cloud services, or remote servers. The current source keeps sampled pointer coordinates and timestamps in memory to draw the fading trail, pruning samples older than 0.5 seconds on each timer tick; it does not write or transmit a pointer-activity history.
