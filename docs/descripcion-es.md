@@ -11,7 +11,7 @@ La aplicación vive en la barra de menús, funciona de forma local y no necesita
 - estela azul fija de puntos que se desvanecen;
 - indicador de estado y opción de salir en la barra de menús;
 - ventanas transparentes que no interceptan los clics, para las pantallas presentes al iniciar;
-- compilación mediante un script shell.
+- compilación local mediante un script shell, con firma ad hoc del paquete.
 
 Funciones previstas, aún no implementadas: selección de estilo, longitud y opacidad, control para activar o desactivar la estela y preferencias persistentes. Si cambia la disposición de pantallas, hay que cerrar y volver a abrir la aplicación.
 
@@ -30,6 +30,10 @@ Funciones previstas, aún no implementadas: selección de estilo, longitud y opa
 CursorTrail no utiliza analítica, APIs externas, cuentas ni servicios en la nube. Las muestras del puntero se mantienen temporalmente en memoria; la versión actual no guarda preferencias personalizadas. Consulta la [guía de uso](usage-guide.md) para comprobar el comportamiento actual.
 
 El temporizador tiene una frecuencia nominal de 60 Hz y elimina las muestras de más de 0,5 segundos en cada actualización. Como sigue tomando muestras aunque el puntero esté quieto, la estela anterior se desvanece pero puede permanecer un punto azul junto al cursor. Estos valores describen el código, no una medición de rendimiento. Consulta la [descripción técnica](product-overview.md) para conocer los límites actuales.
+
+## Empaquetado
+
+La compilación local no implica notarización ni disponibilidad de una versión descargable. El script no genera un binario universal explícitamente; antes de publicar un paquete, comprueba la arquitectura del ejecutable y realiza una prueba de arranque en la versión de macOS que documentes. Consulta la [lista de publicación](release-checklist.md).
 
 ## Valor del proyecto
 
