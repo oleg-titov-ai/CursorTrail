@@ -2,7 +2,7 @@
 
 Before publishing a build:
 
-- Run a clean rebuild after deleting the previous app bundle.
+- Quit any running instance and rebuild from the repository root using the [usage guide](usage-guide.md#build-the-app). The build script replaces the previous local app bundle after its prerequisite checks; a separate manual deletion is unnecessary. Launch only after the script reports success.
 - Confirm the app opens and the menu-bar controls remain responsive.
 - Test the trail across displays with different scaling settings.
 - Verify the repository contains no generated app bundle or local settings.
