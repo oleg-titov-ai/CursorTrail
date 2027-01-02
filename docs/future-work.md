@@ -13,8 +13,7 @@ Small improvements to consider next.
 
 - Add launch at login.
 - Add custom trail colors.
-- Add packaged release build. The current [`build.sh`](../build.sh) produces an ad-hoc signed local bundle and hard-codes both bundle version fields to `1.0.0`; introduce an explicit release-version input before distributing versioned artifacts.
-- Keep the intended release version, generated `Info.plist`, artifact filename, and [changelog](../CHANGELOG.md) consistent. Verify the resulting bundle using the [release checklist](release-checklist.md); do not label a local build as a distributed or notarized release.
+- Add a packaged release build driven by one explicit version input. The current [`build.sh`](../build.sh) produces an ad-hoc signed local bundle and hard-codes both version fields to `1.0.0`. For the future packaging path, verify that the intended version agrees with both `Info.plist` fields, the artifact filename and the [changelog](../CHANGELOG.md); follow the [release checklist](release-checklist.md) and do not label a local build as a distributed or notarized release.
 
 ## Portfolio
 
